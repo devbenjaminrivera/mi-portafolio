@@ -16,7 +16,7 @@ interface BaseButtonProps {
 type ButtonProps = BaseButtonProps & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "ref">;
 type AnchorProps = BaseButtonProps & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "ref">;
 
-const baseStyles = "inline-flex items-center justify-center gap-2 font-semibold rounded-full transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-bg)] disabled:opacity-50 disabled:cursor-not-allowed";
+const baseStyles = "inline-flex items-center justify-center gap-2 font-semibold rounded-xl transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-bg)] disabled:opacity-50 disabled:cursor-not-allowed";
 
 const variantStyles: Record<Variant, string> = {
   solid: "bg-[var(--color-accent)] text-white border border-[var(--color-accent)] hover:bg-[var(--color-accent-strong)] hover:border-[var(--color-accent-strong)]",
@@ -28,7 +28,7 @@ const variantStyles: Record<Variant, string> = {
 const sizeStyles: Record<Size, string> = {
   sm: "px-3 py-1.5 text-[length:var(--step--1)] min-h-[2.25rem]",
   md: "px-4 py-2 text-[length:var(--step-0)] min-h-[2.75rem]",
-  lg: "px-5 py-2 text-[length:var(--step-0)] min-h-[2.875rem]",
+  lg: "px-6 py-2 text-[length:var(--step-0)] min-h-[3.125rem]",
 };
 
 function RenderButton({

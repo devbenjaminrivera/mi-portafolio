@@ -55,7 +55,7 @@ export default function ProjectRow({
       <div
         className="project-image-reveal"
         aria-hidden="true"
-        style={imageStyle === "logo" ? { background: "transparent" } : undefined}
+        style={imageStyle === "logo" ? { background: "transparent", border: 0 } : undefined}
       >
         {imageUrl ? (
           <Image
@@ -83,10 +83,9 @@ export default function ProjectRow({
           >
             <span
               style={{
-                fontFamily: "var(--font-display), sans-serif",
                 fontSize: "var(--step-3)",
                 fontWeight: "var(--weight-black)",
-                color: "rgba(255,255,255,0.07)",
+                color: "var(--color-border-strong)",
                 letterSpacing: "-0.04em",
               }}
             >
@@ -102,7 +101,7 @@ export default function ProjectRow({
           {STATUS_SYMBOLS[statusType]} {STATUS_LABELS[statusType]}
         </p>
 
-        <h3 className="title-1 mb-2 transition-fast" style={{ fontFamily: "var(--font-display), var(--font-inter), sans-serif" }}>
+        <h3 className="title-1 mb-2 transition-fast">
           {title}
         </h3>
 
@@ -119,8 +118,7 @@ export default function ProjectRow({
                 className="caption px-3 py-1 rounded-full transition-fast"
                 style={{
                   color: "var(--color-accent)",
-                  background: "var(--color-accent-subtle)",
-                  border: "var(--rule-accent)",
+                  background: "var(--badge-bg, var(--color-accent-subtle))",
                 }}
               >
                 {badge}
@@ -132,7 +130,7 @@ export default function ProjectRow({
         {/* KPI */}
         {kpi && (
           <p className="t-mono text-accent mb-3" style={{ fontWeight: "var(--weight-semibold)" }}>
-            → {kpi}
+            {kpi}
           </p>
         )}
 

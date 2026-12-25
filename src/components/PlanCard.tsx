@@ -26,7 +26,7 @@ const ICONS: Record<Plan["icon"], ReactNode> = {
 export default function PlanCard({ plan }: { plan: Plan }) {
   return (
     <li className="plan-card">
-      <span className="plan-icon">
+      <span className="plan-icon" data-reveal-pop>
         <svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[plan.icon]}</svg>
       </span>
       <h4 className="plan-title">

@@ -45,7 +45,7 @@ export default function ContactForm() {
         <textarea name="message" rows={4} required maxLength={1000} />
       </label>
 
-      <button type="submit" className="btn btn-solid btn-lg">
+      <button type="submit" className="btn btn-solid btn-lg w-full">
         Enviar por WhatsApp
       </button>
       <p className="body-sm text-muted">Se abrirá WhatsApp con tu mensaje listo para enviar.</p>

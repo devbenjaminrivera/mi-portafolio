@@ -36,11 +36,11 @@ export default function Navbar() {
           {/* Logo */}
           <Link href="/" className="top-nav-logo" onClick={() => setOpen(false)} style={{ display: "flex", alignItems: "center" }}>
             <Image
-              src="/logo-v3.png"
+              src="/logo-burdeo.png"
               alt="KimTech"
-              width={1456}
-              height={301}
-              priority
+              width={728}
+              height={151}
+              loading="eager"
               style={{
                 height: scrolled ? "26px" : "30px",
                 width: "auto",
@@ -79,13 +79,13 @@ export default function Navbar() {
           >
             <span
               style={{
-                transform: open ? "translateY(6.5px) rotate(45deg)" : undefined,
+                transform: open ? "translateY(7px) rotate(45deg)" : undefined,
               }}
             />
             <span style={{ opacity: open ? 0 : 1 }} />
             <span
               style={{
-                transform: open ? "translateY(-6.5px) rotate(-45deg)" : undefined,
+                transform: open ? "translateY(-7px) rotate(-45deg)" : undefined,
               }}
             />
           </button>
@@ -117,7 +117,7 @@ export default function Navbar() {
           style={{ fontWeight: 900 }}
           onClick={() => setOpen(false)}
         >
-          Contacto →
+          Contacto
         </Link>
       </nav>
     </>

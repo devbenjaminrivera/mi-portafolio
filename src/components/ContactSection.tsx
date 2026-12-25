@@ -3,9 +3,9 @@ import { EMAIL, whatsappUrl } from "@/data/site";
 
 export default function ContactSection() {
   return (
-    <section id="contacto" className="home-section rule-x">
-      <div className="container contact-grid">
-        <div>
+    <section id="contacto" className="home-section contact-section">
+      <div className="container contact-grid" data-reveal-list>
+        <div className="contact-intro">
           <h2 className="headline-1">Cuéntame qué necesitas</h2>
           <p className="body text-muted mt-3" style={{ maxWidth: "42ch" }}>
             Te respondo en 24 a 48 horas con las dudas que tenga o con una propuesta.

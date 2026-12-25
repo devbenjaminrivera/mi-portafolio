@@ -7,10 +7,9 @@ export default function Footer() {
     display: "inline-flex",
     alignItems: "center",
     gap: "0.25rem",
-    padding: "0.15rem 0.4rem",
-    background: "rgba(184,181,174,0.08)",
-    borderRadius: "0.25rem",
-    border: "1px solid rgba(184,181,174,0.15)",
+    padding: "0.2rem 0.6rem",
+    background: "var(--color-bg-elevated)",
+    borderRadius: "0.375rem",
     fontSize: "var(--step--2)",
     color: "var(--color-fg-muted)",
   };
@@ -64,15 +63,12 @@ export default function Footer() {
           <span className="t-section-label">© {year} Concepción, Chile.</span>
           <div className="flex gap-2" style={{ fontSize: "var(--step--2)" }}>
             <span style={badgeStyle}>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
               Webpay
             </span>
             <span style={badgeStyle}>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
               Transferencia
             </span>
             <span style={badgeStyle}>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
               Stripe
             </span>
           </div>

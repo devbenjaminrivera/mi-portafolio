@@ -1,7 +1,7 @@
 export default function AboutSection() {
   return (
-    <section id="sobre-mi" className="home-section rule-x">
-      <div className="container about-grid">
+    <section id="sobre-mi" className="home-section about-section">
+      <div className="container about-grid" data-reveal-list>
         <h2 className="headline-1">La persona detrás de KimTech</h2>
         <div>
           <p className="body-lg">

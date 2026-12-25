@@ -12,12 +12,12 @@ export default function ProyectosPage() {
     <main className="container py-12">
       {/* ── PAGE HEADER ─────────────────────────────────────────────── */}
       <div className="pb-6 rule-b">
-        <span className="t-section-label block mb-3">Trabajo seleccionado</span>
-        <h1 className="headline-1 font-display">Proyectos</h1>
+        <h1 className="headline-1">Proyectos</h1>
+        <p className="body-lg text-muted mt-2">Plataformas y herramientas que he desarrollado.</p>
       </div>
 
       {/* ── PROJECT LIST ────────────────────────────────────────────── */}
-      <div role="list" aria-label="Lista de proyectos">
+      <div role="list" data-reveal-list aria-label="Lista de proyectos">
         {PROJECTS.map((project) => (
           <div key={project.title} role="listitem">
             <ProjectRow {...project} />
