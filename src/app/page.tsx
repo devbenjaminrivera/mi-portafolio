@@ -1,14 +1,24 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { ButtonLink } from "@/components/ui";
+import ServicesSection from "@/components/ServicesSection";
+import ProcessSection from "@/components/ProcessSection";
+import ProjectsPreview from "@/components/ProjectsPreview";
+import AboutSection from "@/components/AboutSection";
+import FAQSection from "@/components/FAQSection";
+import ContactSection from "@/components/ContactSection";
 
 export const metadata: Metadata = {
-  title: "Inicio",
+  title: "KimTech — Desarrollo Web a Medida",
+  description: "Landing pages y sitios corporativos para empresas, desde $119.990 + IVA, con hosting y dominio por 1 año. Concepción y Chillán, Chile.",
 };
 
 const MARQUEE_ITEMS = [
-  "React", "×", "Next.js", "×", "Laravel", "×", "Supabase", "×",
-  "Tailwind CSS", "×", "PostgreSQL", "×", "Git", "×", "Linux", "×",
-  "TypeScript", "×", "Python", "×", "Vercel", "×", "Hardware IT", "×",
+  "Landing pages",
+  "Sitios corporativos",
+  "Precio fijo por escrito",
+  "Hosting y dominio por 1 año",
+  "30 días de soporte",
+  "Boleta o factura electrónica",
 ];
 
 export default function HomePage() {
@@ -16,105 +26,122 @@ export default function HomePage() {
     <>
       {/* ── HERO ──────────────────────────────────────────────────────── */}
       <section
-        className="container hero-section"
+        className="hero-section"
         style={{
           display: "flex",
           flexDirection: "column",
-          justifyContent: "flex-end",
-          paddingBottom: "4rem",
+          justifyContent: "center",
+          minHeight: "min(35rem, calc(100svh - var(--nav-h)))",
+          paddingBlock: "var(--space-10)",
           borderBottom: "var(--rule)",
+          position: "relative",
+          overflow: "hidden",
         }}
       >
-        {/* Status */}
+        {/* Background image - full bleed */}
         <div
-          className="animate-in"
-          style={{ display: "flex", alignItems: "center", gap: "0.6rem", marginBottom: "2.5rem" }}
-        >
-          <span className="availability-dot" />
-          <span className="t-section-label">Disponible para proyectos — Chillán, Chile</span>
-        </div>
+          className="hero-bg"
+          aria-hidden="true"
+          style={{
+            position: "absolute",
+            inset: 0,
+            zIndex: 0,
+            backgroundImage: "url('/images/background.jpg')",
+            backgroundSize: "cover",
+            backgroundPosition: "right center",
+            backgroundRepeat: "no-repeat",
+          }}
+        />
 
-        {/* Name */}
-        <h1
-          className="t-display animate-in delay-1"
-          style={{ fontFamily: "var(--font-display), sans-serif" }}
+        {/* Content container - aligned to left */}
+        <div
+          style={{
+            position: "relative",
+            zIndex: 2,
+            width: "100%",
+            maxWidth: "var(--container-max)",
+            marginInline: "auto",
+            paddingInline: "var(--container-padding)",
+            textAlign: "left",
+          }}
         >
-          Benjamín
-          <br />
-          <span style={{ WebkitTextStroke: "2px var(--burgundy)", color: "transparent" }}>
-            Rivera
-          </span>
-        </h1>
-
-        {/* Descriptor row */}
-        <div className="hero-descriptor animate-in delay-2">
-          <p style={{ fontSize: "clamp(1rem, 2.5vw, 1.4rem)", fontWeight: 500, letterSpacing: "-0.02em", maxWidth: "38ch", lineHeight: 1.3 }}>
-            Desarrollador Full-Stack & Estudiante de Ingeniería Civil Informática
-          </p>
-          <div className="hero-stack-info">
-            <span className="t-section-label">Stack principal</span>
-            <span className="t-mono" style={{ fontSize: "0.8rem", color: "var(--ink)", fontWeight: 600 }}>
-              Next.js / Laravel / Supabase
-            </span>
+          {/* Status badge - top left */}
+          <div className="animate-in mb-5 inline-flex items-center gap-2 px-3 py-1 rounded-full" style={{
+            background: "rgba(92, 10, 40, 0.15)",
+            border: "1px solid rgba(92, 10, 40, 0.3)",
+            fontSize: "var(--step--1)",
+            fontWeight: "var(--weight-semibold)",
+            letterSpacing: "0.05em",
+            textTransform: "uppercase",
+          }}>
+            <span className="availability-dot" style={{ width: "0.4rem", height: "0.4rem", boxShadow: "0 0 8px var(--color-accent)" }} />
+            <span>Disponible para nuevos proyectos</span>
           </div>
-        </div>
 
-        {/* CTA buttons */}
-        <div
-          className="animate-in delay-3"
-          style={{ display: "flex", gap: "1rem", marginTop: "2.5rem", flexWrap: "wrap" }}
-        >
-          <Link href="/proyectos" className="project-btn-solid" style={{ fontSize: "0.85rem" }}>
-            Ver Proyectos
-          </Link>
-          <Link href="/sobre-mi" className="project-btn-ghost" style={{ fontSize: "0.85rem" }}>
-            Sobre Mí
-          </Link>
+          {/* Main value proposition */}
+          <div className="animate-in delay-1" style={{ maxWidth: "36rem" }}>
+            <h1 className="display-2 mb-4" style={{ textWrap: "balance", lineHeight: "var(--leading-tight)" }}>
+              DESARROLLO WEB A MEDIDA
+              <br />
+              <span className="text-accent" style={{ fontSize: "0.9em" }}>
+                PARA TU EMPRESA
+              </span>
+            </h1>
+
+            <p className="body-lg text-muted mb-6" style={{ maxWidth: "42ch", lineHeight: "1.4" }}>
+              Landing pages y sitios corporativos desde $119.990&nbsp;+&nbsp;IVA, con hosting y dominio incluidos por 1 año.
+            </p>
+
+            {/* CTA Group */}
+            <div className="flex flex-wrap items-center gap-3">
+              <ButtonLink href="#contacto" variant="solid" size="lg">
+                Conversemos sobre tu proyecto
+                <span aria-hidden="true">→</span>
+              </ButtonLink>
+              <ButtonLink href="#servicios" variant="ghost" size="lg">
+                Ver servicios y precios
+              </ButtonLink>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* ── MARQUEE ───────────────────────────────────────────────────── */}
-      <div
-        className="full-bleed animate-in delay-4"
-        style={{ borderBottom: "var(--rule)", padding: "0.7rem 0", overflow: "hidden" }}
-      >
-        <div className="marquee-track t-section-label" style={{ gap: "4rem" }}>
+      {/* ── MARQUEE / CAPABILITIES ───────────────────────────────────── */}
+      <div className="full-bleed animate-in delay-4" style={{
+        padding: "var(--space-5) 0",
+        borderTop: "var(--rule)",
+        borderBottom: "var(--rule)",
+        background: "rgba(26, 26, 26, 0.4)",
+        overflow: "hidden",
+      }}>
+        <div
+          className="marquee-track"
+          style={{
+            gap: "var(--space-12)",
+            animationDuration: "32s",
+            fontSize: "var(--step--1)",
+            fontWeight: "var(--weight-bold)",
+            letterSpacing: "0.03em",
+            textTransform: "uppercase",
+            fontFamily: "var(--font-display), sans-serif",
+            color: "var(--color-fg)",
+          }}
+        >
           {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, i) => (
-            <span key={i} style={{ whiteSpace: "nowrap", paddingRight: "2rem" }}>{item}</span>
+            <span key={i} style={{ whiteSpace: "nowrap", display: "inline-flex", alignItems: "center", gap: "var(--space-5)", cursor: "default" }}>
+              <span style={{ color: "var(--color-accent)", fontSize: "var(--step--1)" }}>◆</span>
+              {item}
+            </span>
           ))}
         </div>
       </div>
 
-      {/* ── BRIEF ABOUT ───────────────────────────────────────────────── */}
-      <section
-        className="container"
-        style={{ paddingTop: "5rem", paddingBottom: "5rem", borderBottom: "var(--rule)" }}
-      >
-        <div className="grid-2col">
-          <div>
-            <span className="t-section-label" style={{ display: "block", marginBottom: "1.25rem" }}>
-              Quién soy
-            </span>
-            <p style={{ fontSize: "clamp(1rem, 1.5vw, 1.15rem)", lineHeight: 1.7, letterSpacing: "-0.01em", color: "var(--smoke)" }}>
-              Estudiante de Ingeniería Civil Informática en la UnACh. Construyo aplicaciones web
-              rápidas y escalables, y me interesa la tecnología desde la interfaz hasta el hardware.
-            </p>
-          </div>
-          <div className="panel-right-border">
-            {[
-              { label: "Formación", val: "Ing. Civil Informática · UnACh" },
-              { label: "Especialidad", val: "Full-Stack Web" },
-              { label: "Ubicación", val: "Chillán, Chile" },
-              { label: "Estado", val: "Disponible" },
-            ].map(({ label, val }) => (
-              <div key={label} style={{ display: "flex", justifyContent: "space-between", paddingBottom: "0.75rem", borderBottom: "var(--rule-sm)" }}>
-                <span className="t-section-label">{label}</span>
-                <span style={{ fontSize: "0.82rem", fontWeight: 600 }}>{val}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ServicesSection />
+      <ProcessSection />
+      <ProjectsPreview />
+      <AboutSection />
+      <FAQSection />
+      <ContactSection />
     </>
   );
 }

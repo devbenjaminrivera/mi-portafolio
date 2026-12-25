@@ -4,6 +4,8 @@ interface ProjectRowProps {
   title: string;
   description: string;
   tech: string[];
+  highlights?: string[];
+  kpi?: string;
   status?: string;
   statusType?: "active" | "complete" | "wip";
   githubUrl?: string;
@@ -25,17 +27,27 @@ const STATUS_SYMBOLS: Record<string, string> = {
   wip:      "◐",
 };
 
+const STATUS_COLORS: Record<string, string> = {
+  active:   "var(--color-success)",
+  complete: "var(--color-fg-muted)",
+  wip:      "var(--color-warning)",
+};
+
 export default function ProjectRow({
   title,
   description,
   tech,
+  highlights = [],
+  kpi,
   statusType = "complete",
   githubUrl,
   liveUrl,
   imageUrl,
-  imageBg = "#1c1c1c",
+  imageBg = "var(--color-bg-hover)",
   imageStyle = "cover",
 }: ProjectRowProps) {
+  const statusColor = STATUS_COLORS[statusType];
+
   return (
     <article className="project-row" aria-label={`Proyecto: ${title}`}>
 
@@ -55,6 +67,8 @@ export default function ProjectRow({
               padding: imageStyle === "logo" ? "0.5rem" : "0",
             }}
             sizes="(max-width: 768px) 100vw, 33vw"
+            placeholder="blur"
+            blurDataURL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
           />
         ) : (
           <div
@@ -70,8 +84,8 @@ export default function ProjectRow({
             <span
               style={{
                 fontFamily: "var(--font-display), sans-serif",
-                fontSize: "2.5rem",
-                fontWeight: 900,
+                fontSize: "var(--step-3)",
+                fontWeight: "var(--weight-black)",
                 color: "rgba(255,255,255,0.07)",
                 letterSpacing: "-0.04em",
               }}
@@ -84,40 +98,45 @@ export default function ProjectRow({
 
       {/* Left — info */}
       <div style={{ minWidth: 0 }}>
-        <p className="project-status t-section-label" style={{ marginBottom: "0.5rem", transition: "color 0.2s" }}>
+        <p className="t-section-label mb-3 transition-fast" style={{ color: statusColor }}>
           {STATUS_SYMBOLS[statusType]} {STATUS_LABELS[statusType]}
         </p>
 
-        <h3
-          className="project-title"
-          style={{
-            fontFamily: "var(--font-display), var(--font-inter), sans-serif",
-            fontSize: "clamp(1.4rem, 3vw, 2.5rem)",
-            fontWeight: 800,
-            letterSpacing: "-0.03em",
-            lineHeight: 1,
-            transition: "color 0.2s",
-            marginBottom: "0.75rem",
-          }}
-        >
+        <h3 className="title-1 mb-2 transition-fast" style={{ fontFamily: "var(--font-display), var(--font-inter), sans-serif" }}>
           {title}
         </h3>
 
-        <p
-          className="project-desc"
-          style={{
-            fontSize: "0.88rem",
-            lineHeight: 1.6,
-            color: "var(--smoke)",
-            maxWidth: "54ch",
-            marginBottom: "0.75rem",
-            transition: "color 0.2s",
-          }}
-        >
+        <p className="body text-muted mb-4 transition-fast" style={{ maxWidth: "68ch" }}>
           {description}
         </p>
 
-        <p className="project-tech t-section-label" style={{ transition: "color 0.2s" }}>
+        {/* Feature badges / highlights */}
+        {highlights.length > 0 && (
+          <div className="flex flex-wrap gap-2 mb-4">
+            {highlights.map((badge, i) => (
+              <span
+                key={i}
+                className="caption px-3 py-1 rounded-full transition-fast"
+                style={{
+                  color: "var(--color-accent)",
+                  background: "var(--color-accent-subtle)",
+                  border: "var(--rule-accent)",
+                }}
+              >
+                {badge}
+              </span>
+            ))}
+          </div>
+        )}
+
+        {/* KPI */}
+        {kpi && (
+          <p className="t-mono text-accent mb-3" style={{ fontWeight: "var(--weight-semibold)" }}>
+            → {kpi}
+          </p>
+        )}
+
+        <p className="t-section-label transition-fast">
           {tech.join(" · ")}
         </p>
       </div>

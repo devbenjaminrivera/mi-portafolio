@@ -1,27 +1,54 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 const NAV_LINKS = [
-  { href: "/",          label: "Inicio" },
-  { href: "/proyectos", label: "Proyectos" },
-  { href: "/sobre-mi",  label: "Sobre Mí" },
+  { href: "/#servicios", label: "Servicios" },
+  { href: "/#proceso",   label: "Cómo trabajamos" },
+  { href: "/proyectos",  label: "Proyectos" },
+  { href: "/#sobre-mi",  label: "Sobre mí" },
 ];
 
 export default function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
     <>
-      <header className="top-nav" role="banner">
+      <header className={`top-nav ${scrolled ? "scrolled" : ""}`} role="banner">
         <div className="top-nav-inner">
 
           {/* Logo */}
-          <Link href="/" className="top-nav-logo" onClick={() => setOpen(false)}>
-            BR
+          <Link href="/" className="top-nav-logo" onClick={() => setOpen(false)} style={{ display: "flex", alignItems: "center" }}>
+            <Image
+              src="/logo-v3.png"
+              alt="KimTech"
+              width={1456}
+              height={301}
+              priority
+              style={{
+                height: scrolled ? "26px" : "30px",
+                width: "auto",
+                objectFit: "contain",
+                display: "block",
+                transition: "height 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
+              }}
+            />
           </Link>
 
           {/* Desktop links */}
@@ -39,7 +66,7 @@ export default function Navbar() {
           </ul>
 
           {/* Desktop CTA */}
-          <Link href="/contacto" className="top-nav-cta">
+          <Link href="/#contacto" className="top-nav-cta">
             Contacto
           </Link>
 
@@ -69,6 +96,10 @@ export default function Navbar() {
       <nav
         className={`nav-mobile-panel ${open ? "open" : ""}`}
         aria-label="Navegación móvil"
+        style={{
+          top: scrolled ? "3.75rem" : "var(--nav-h)",
+          transition: "top 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
+        }}
       >
         {NAV_LINKS.map(({ href, label }) => (
           <Link
@@ -81,7 +112,7 @@ export default function Navbar() {
           </Link>
         ))}
         <Link
-          href="/contacto"
+          href="/#contacto"
           className="nav-mobile-link"
           style={{ fontWeight: 900 }}
           onClick={() => setOpen(false)}
