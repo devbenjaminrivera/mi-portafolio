@@ -14,5 +14,5 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   // Se excluyen los archivos que usa la propia página de aviso
-  matcher: ["/((?!_next/|favicon|icon.png|logo-burdeo.png|images/hero-notebook.png).*)"],
+  matcher: ["/((?!_next/|favicon|icon.png|logo-burdeo.png|images/hero/).*)"],
 };

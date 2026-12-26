@@ -122,7 +122,8 @@
     --duration-slow:    1ms;
     --duration-slower:  1ms;
   }
-  .marquee-track { animation: none !important; }
+  .marquee-track,
+  .hero-layer { animation: none !important; }
   *, *::before, *::after {
     animation-duration: 1ms !important;
     animation-delay: 0s !important;
@@ -840,10 +841,25 @@ body {
 /* El ancho también depende del alto disponible, para que el notebook quepa en la pantalla */
 .hero-image {
   width: min(100%, (100svh - var(--nav-h) - 10rem) * 1366 / 974);
-  height: auto;
+  position: relative;
+  aspect-ratio: 1366 / 974;
   margin-inline: auto;
-  animation: float 6s ease-in-out infinite;
 }
+
+/* Capas: cada una flota alrededor de su lugar con su propio ritmo, y las
+   ventanas se desplazan un poco más que el notebook al mover el mouse */
+.hero-layer {
+  --drift: 0;
+  position: absolute;
+  height: auto;
+  max-width: none;
+  transform: translate(calc(var(--tilt-x, 0) * var(--drift) * 1px), calc(var(--tilt-y, 0) * var(--drift) * 1px));
+  transition: transform 0.6s var(--ease-out);
+}
+.hero-notebook-hd { animation: float 6s ease-in-out infinite; }
+.hero-ventana-navbar { --drift: 26; animation: float-1 4.6s ease-in-out -1.3s infinite alternate; }
+.hero-ventana-app { --drift: 16; animation: float-2 5.7s ease-in-out -3.4s infinite alternate; }
+.hero-ventana-fetch { --drift: 22; animation: float-3 3.9s ease-in-out -2.2s infinite alternate; }
 
 /* Sombra en el piso: se achica cuando el notebook sube */
 .hero-notebook::after {
@@ -867,8 +883,12 @@ body {
 @keyframes rise { from { opacity: 0; translate: 0 1.5rem; } }
 @keyframes panel-slide { from { translate: 100% 0; } }
 @keyframes notebook-in { from { opacity: 0; translate: 3rem 0; scale: 0.94; } }
-@keyframes float { 50% { translate: 0 -14px; } }
-@keyframes float-shadow { 50% { scale: 0.86; opacity: 0.65; } }
+@keyframes float { 50% { translate: 0 -5px; } }
+/* En % del alto de cada ventana, para que en móvil se muevan en proporción */
+@keyframes float-1 { from { translate: 0 5.5%; rotate: -0.9deg; } to { translate: 0 -5.5%; rotate: 0.7deg; } }
+@keyframes float-2 { from { translate: 0 -5%; rotate: 0.5deg; } to { translate: 0 5%; rotate: -0.6deg; } }
+@keyframes float-3 { from { translate: 0 4.5%; rotate: 0.8deg; } to { translate: 0 -4.5%; rotate: -0.6deg; } }
+@keyframes float-shadow { 50% { scale: 0.95; opacity: 0.85; } }
 @keyframes pulse { 70%, 100% { box-shadow: 0 0 0 0.5rem rgba(80, 11, 37, 0); } }
 
 .hero-status {
