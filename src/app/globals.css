@@ -612,7 +612,7 @@ body {
 
 @media (max-width: 768px) {
   .site-footer-grid { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; padding-block: 2rem; }
-  .site-footer-bar { padding-bottom: 6rem; }
+  .site-footer-bar { padding-bottom: 5rem; }
 }
 
 /* ─── WHATSAPP FLOAT ─────────────────────────────────────────────────── */
@@ -653,7 +653,7 @@ body {
 
 @media (max-width: 640px) {
   .whatsapp-float {
-    bottom: 5.5rem;
+    bottom: 1rem;
     right: 1rem;
     padding: 0.75rem;
   }
