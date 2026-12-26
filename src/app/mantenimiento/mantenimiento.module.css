@@ -1,0 +1,26 @@
+/* Ocupa toda la pantalla, también por encima del menú cuando se previsualiza en desarrollo */
+.screen {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  background: var(--color-bg);
+}
+
+.header { display: flex; align-items: center; flex: none; height: var(--nav-h); }
+.header > div { width: 100%; }
+.logo { width: auto; height: 30px; }
+
+.screen .hero { display: flex; flex: 1 0 auto; align-items: center; }
+.screen .grid { width: 100%; padding-block: 1.5rem 2.5rem; }
+
+.notebook :global(.hero-image) {
+  width: min(100%, (100svh - var(--nav-h) - 10rem) * 1366 / 974);
+  margin-inline: auto;
+}
+
+@media (max-width: 768px) {
+  .notebook :global(.hero-image) { width: min(100%, 32rem, 27svh * 1366 / 974); }
+}

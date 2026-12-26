@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ScrollReveal from "@/components/ScrollReveal";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
+import { MAINTENANCE } from "@/lib/maintenance";
 
 const onest = Onest({
   subsets: ["latin"],
@@ -36,13 +37,19 @@ export default function RootLayout({
       className={`${onest.variable} scroll-smooth`}
     >
       <body>
-        <Navbar />
-        <div className="page-wrapper">
-          {children}
-        </div>
-        <Footer />
-        <WhatsAppFloat />
-        <ScrollReveal />
+        {MAINTENANCE ? (
+          children
+        ) : (
+          <>
+            <Navbar />
+            <div className="page-wrapper">
+              {children}
+            </div>
+            <Footer />
+            <WhatsAppFloat />
+            <ScrollReveal />
+          </>
+        )}
       </body>
     </html>
   );
