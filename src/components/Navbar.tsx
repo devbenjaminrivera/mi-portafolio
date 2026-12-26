@@ -6,10 +6,9 @@ import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
 
 const NAV_LINKS = [
+  { href: "/#proceso",   label: "Cómo trabajo" },
   { href: "/#servicios", label: "Servicios" },
-  { href: "/#proceso",   label: "Cómo trabajamos" },
   { href: "/proyectos",  label: "Proyectos" },
-  { href: "/#sobre-mi",  label: "Sobre mí" },
 ];
 
 export default function Navbar() {

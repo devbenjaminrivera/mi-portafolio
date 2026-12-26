@@ -10,7 +10,7 @@ import { useEffect, useRef } from "react";
 const LAYERS = [
   { name: "notebook-hd", width: 1424, height: 1002, left: 4.905, top: 16.707, size: 83.675 },
   { name: "ventana-app", width: 880, height: 643, left: 11.6, top: 0.374, size: 37.775 },
-  { name: "ventana-navbar", width: 731, height: 614, left: -1.985, top: 38.215, size: 26.982 },
+  { name: "ventana-navbar-v2", width: 731, height: 614, left: -1.985, top: 38.215, size: 26.982 },
   { name: "ventana-fetch", width: 586, height: 755, left: 72.625, top: 26.369, size: 27.607 },
 ];
 
@@ -54,6 +54,7 @@ export default function HeroNotebook() {
               key={name}
               src={`/images/hero/${name}.png`}
               alt=""
+              draggable={false}
               width={width}
               height={height}
               sizes={`(max-width: 768px) ${Math.ceil(size)}vw, ${Math.ceil(size * 0.55)}vw`}

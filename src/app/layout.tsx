@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     default: "KimTech — Desarrollo Web a Medida",
   },
   description:
-    "Landing pages y sitios corporativos para empresas, desde $119.990 + IVA, con hosting y dominio por 1 año. Concepción y Chillán, Chile.",
+    "Landing pages y sitios corporativos desde $119.990 + IVA, tiendas online y software a medida para empresas. Concepción y Chillán, Chile.",
   icons: {
     icon: "/favicon-v2.png",
     apple: "/favicon-v2.png",

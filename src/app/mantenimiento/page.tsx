@@ -6,7 +6,7 @@ import styles from "./mantenimiento.module.css";
 
 export const metadata: Metadata = {
   title: "Sitio en mantenimiento",
-  description: "Estamos actualizando el sitio de KimTech. Volvemos pronto.",
+  description: "Estoy actualizando el sitio de KimTech. Vuelvo pronto.",
   robots: { index: false, follow: false },
 };
 
@@ -27,9 +27,9 @@ export default function MaintenancePage() {
         <div className={`container hero-grid ${styles.grid}`}>
           <div className="hero-copy">
             <p className="hero-status">Sitio en mantenimiento</p>
-            <h1>Estamos mejorando nuestra página</h1>
+            <h1>Estoy mejorando mi página</h1>
             <p className="hero-text">
-              Volvemos pronto. Mientras tanto, puedes escribirnos y conversamos sobre tu proyecto.
+              Vuelvo pronto. Mientras tanto, puedes escribirme y conversamos sobre tu proyecto.
             </p>
             <div className="hero-actions">
               <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="btn btn-solid btn-lg">

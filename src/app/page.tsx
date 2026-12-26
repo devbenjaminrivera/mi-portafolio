@@ -8,17 +8,20 @@ import FAQSection from "@/components/FAQSection";
 import ContactSection from "@/components/ContactSection";
 
 export const metadata: Metadata = {
-  title: "KimTech — Desarrollo Web a Medida",
-  description: "Landing pages y sitios corporativos para empresas, desde $119.990 + IVA, con hosting y dominio por 1 año. Concepción y Chillán, Chile.",
+  title: "KimTech | Desarrollo Web a Medida",
+  description: "Landing pages y sitios corporativos desde $119.990 + IVA, tiendas online y software a medida para empresas. Concepción y Chillán, Chile.",
 };
 
 const MARQUEE_ITEMS = [
   "Landing pages",
   "Sitios corporativos",
+  "Tiendas online",
+  "Software a medida",
   "Precio fijo por escrito",
   "Hosting y dominio por 1 año",
   "30 días de soporte",
   "Boleta o factura electrónica",
+  ""
 ];
 
 // La franja se desplaza media pista y vuelve a empezar, así que cada mitad debe

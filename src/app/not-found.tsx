@@ -10,7 +10,7 @@ export default function NotFound() {
         Página no encontrada
       </h2>
       <p className="body-lg text-muted mb-10" style={{ maxWidth: "40ch", marginInline: "auto", lineHeight: "1.6" }}>
-        Lo sentimos, la página que buscas no existe o ha sido movida.
+        Lo siento, la página que buscas no existe o ha sido movida.
       </p>
       <div className="flex justify-center gap-4 flex-wrap">
         <ButtonLink href="/" variant="solid" size="lg">Volver al inicio</ButtonLink>

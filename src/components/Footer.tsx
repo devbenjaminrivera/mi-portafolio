@@ -34,9 +34,7 @@ export default function Footer() {
         {/* Center — links */}
         <nav aria-label="Links de footer">
           <ul className="flex flex-wrap items-center gap-x-4 gap-y-2" style={{ listStyle: "none", margin: 0, padding: 0 }}>
-            <li>
-              <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="t-section-label footer-link">GitHub</a>
-            </li>
+            
             <li>
               <a href="https://linkedin.com/in/benjaminrivera" target="_blank" rel="noopener noreferrer" className="t-section-label footer-link">LinkedIn</a>
             </li>

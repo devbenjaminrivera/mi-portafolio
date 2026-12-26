@@ -1,3 +1,6 @@
+import Link from "next/link";
+import { whatsappUrl } from "@/data/site";
+
 export default function AboutSection() {
   return (
     <section id="sobre-mi" className="home-section about-section">
@@ -5,18 +8,22 @@ export default function AboutSection() {
         <h2 className="headline-1">La persona detrás de KimTech</h2>
         <div>
           <p className="body-lg">
-            Soy Benjamín Rivera, desarrollador full-stack y un amante de la tecnología e innovación.
+            Soy Benjamín Rivera, desarrollador full-stack. Si trabajas con KimTech,
+            trabajas conmigo de principio a fin.
           </p>
           <p className="body text-muted mt-3">
-            Llevo casi 4 años programando y disfruto construir herramientas que
-            mejoran procesos reales. Si trabajas con KimTech, trabajas conmigo:
-            reviso tu idea, diseño el sitio y escribo el código.
+            Reviso tu idea, diseño el sitio y escribo el código. Hablas siempre con
+            quien hace el trabajo, sin intermediarios, y te explico cada decisión
+            sin tecnicismos.
+          </p>
+          <p className="body mt-4 flex flex-wrap gap-x-6 gap-y-2">
+            <Link href="/proyectos" className="text-link">Ver proyectos</Link>
+            <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="text-link">
+              Escríbeme por WhatsApp
+            </a>
           </p>
           <p className="body-sm text-muted mt-4">
-            Trabajo con React, Next.js, TypeScript, Tailwind CSS, Laravel, Supabase y PostgreSQL.{" "}
-            <a href="/cv-benjamin-rivera.pdf" download="CV_Benjamin_Rivera.pdf" className="text-link">
-              Descargar CV
-            </a>
+            Trabajo con React, Next.js, TypeScript, Laravel y PostgreSQL.
           </p>
         </div>
       </div>

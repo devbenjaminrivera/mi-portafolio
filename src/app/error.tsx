@@ -24,7 +24,7 @@ export default function Error({
         Error del servidor
       </h2>
       <p className="body-lg text-muted mb-10" style={{ maxWidth: "40ch", marginInline: "auto", lineHeight: "1.6" }}>
-        Algo salió mal. Nuestro equipo ha sido notificado.
+        Algo salió mal. Intenta de nuevo y, si se repite, escríbeme.
       </p>
       <div className="flex justify-center gap-4 flex-wrap">
         <Button onClick={reset} variant="solid" size="lg">Reintentar</Button>
