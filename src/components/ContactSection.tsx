@@ -3,7 +3,7 @@ import { EMAIL, whatsappUrl } from "@/data/site";
 
 const STEPS = [
   "Llenas el formulario o me escribes por WhatsApp.",
-  "Te respondo en 24 a 48 horas con mis dudas o una propuesta.",
+  "En 24 a 48 horas te contacto para conocer tu proyecto y prepararte una propuesta.",
   "Si te acomoda, dejamos el alcance y el precio por escrito.",
 ];
 
