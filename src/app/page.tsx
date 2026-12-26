@@ -21,42 +21,50 @@ const MARQUEE_ITEMS = [
   "Boleta o factura electrónica",
 ];
 
+// La franja se desplaza media pista y vuelve a empezar, así que cada mitad debe
+// ser más ancha que la pantalla. Una vuelta de la lista mide ~1360px: con 3
+// alcanza hasta monitores 4K.
+const MARQUEE_HALF = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS, ...MARQUEE_ITEMS];
+
 export default function HomePage() {
   return (
     <>
-      {/* ── PORTADA ───────────────────────────────────────────────────── */}
-      <section className="hero">
-        <div className="container hero-grid">
-          <div className="hero-copy">
-            <p className="hero-status">Disponible para nuevos proyectos</p>
-            <h1>Desarrollo web a medida para tu empresa</h1>
-            <p className="hero-text">
-              Landing pages y sitios corporativos desde $119.990&nbsp;+&nbsp;IVA, con hosting y dominio incluidos por 1 año.
-            </p>
-            <div className="hero-actions">
-              <ButtonLink href="#contacto" variant="solid" size="lg">
-                Conversemos sobre tu proyecto
-              </ButtonLink>
-              <ButtonLink href="#servicios" variant="outline" size="lg">
-                Ver servicios y precios
-              </ButtonLink>
+      {/* Portada + franja llenan la primera pantalla */}
+      <div className="home-fold">
+        {/* ── PORTADA ───────────────────────────────────────────────────── */}
+        <section className="hero">
+          <div className="container hero-grid">
+            <div className="hero-copy">
+              <p className="hero-status">Disponible para nuevos proyectos</p>
+              <h1>Desarrollo web a medida para tu empresa</h1>
+              <p className="hero-text">
+                Landing pages y sitios corporativos desde $119.990&nbsp;+&nbsp;IVA, con hosting y dominio incluidos por 1 año.
+              </p>
+              <div className="hero-actions">
+                <ButtonLink href="#contacto" variant="solid" size="lg">
+                  Conversemos sobre tu proyecto
+                </ButtonLink>
+                <ButtonLink href="#servicios" variant="outline" size="lg">
+                  Ver servicios y precios
+                </ButtonLink>
+              </div>
             </div>
+            <HeroNotebook />
           </div>
-          <HeroNotebook />
-        </div>
-      </section>
+        </section>
 
-      {/* ── FRANJA ────────────────────────────────────────────────────── */}
-      <div className="marquee">
-        <div className="marquee-track">
-          {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, i) => (
-            <span key={i} aria-hidden={i >= MARQUEE_ITEMS.length || undefined}>{item}</span>
-          ))}
+        {/* ── FRANJA ────────────────────────────────────────────────────── */}
+        <div className="marquee">
+          <div className="marquee-track">
+            {[...MARQUEE_HALF, ...MARQUEE_HALF].map((item, i) => (
+              <span key={i} aria-hidden={i >= MARQUEE_ITEMS.length || undefined}>{item}</span>
+            ))}
+          </div>
         </div>
       </div>
 
-      <ServicesSection />
       <ProcessSection />
+      <ServicesSection />
       <AboutSection />
       <FAQSection />
       <ContactSection />

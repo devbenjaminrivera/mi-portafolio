@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-const ITEMS = ["Sitio en mantenimiento", "Volvemos pronto", "Landing pages", "Sitios corporativos"];
+const ITEMS = ["Sitio en mantenimiento", "Sitio en mantenimiento", "Sitio en mantenimiento", "Sitio en mantenimiento"];
 // Cada mitad de la franja debe ser más ancha que la pantalla
 const HALF = Array.from({ length: 5 }, () => ITEMS).flat();
 

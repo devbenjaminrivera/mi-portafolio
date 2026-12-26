@@ -39,7 +39,7 @@ export default function HeroNotebook() {
           alt=""
           width={1366}
           height={974}
-          sizes="(max-width: 768px) 100vw, 600px"
+          sizes="(max-width: 768px) 100vw, 55vw"
           loading="eager"
           fetchPriority="high"
           className="hero-image"

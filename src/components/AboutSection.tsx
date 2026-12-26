@@ -5,8 +5,7 @@ export default function AboutSection() {
         <h2 className="headline-1">La persona detrás de KimTech</h2>
         <div>
           <p className="body-lg">
-            Soy Benjamín Rivera, desarrollador full-stack y estudiante de Ingeniería
-            Civil Informática en la Universidad Adventista de Chile, en Chillán.
+            Soy Benjamín Rivera, desarrollador full-stack y un amante de la tecnología e innovación.
           </p>
           <p className="body text-muted mt-3">
             Llevo casi 4 años programando y disfruto construir herramientas que
