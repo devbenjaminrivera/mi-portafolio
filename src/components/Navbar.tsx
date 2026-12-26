@@ -9,7 +9,6 @@ const NAV_LINKS = [
   { href: "/#inicio",           label: "Inicio" },
   { href: "/#proceso",   label: "Cómo trabajo" },
   { href: "/#servicios", label: "Servicios" },
-  { href: "/proyectos",  label: "Proyectos" },
 ];
 
 export default function Navbar() {

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { whatsappUrl } from "@/data/site";
 
 export default function AboutSection() {
@@ -17,7 +16,6 @@ export default function AboutSection() {
             sin tecnicismos.
           </p>
           <p className="body mt-4 flex flex-wrap gap-x-6 gap-y-2">
-            <Link href="/proyectos" className="text-link">Ver proyectos</Link>
             <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="text-link">
               Escríbeme por WhatsApp
             </a>
