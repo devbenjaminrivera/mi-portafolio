@@ -21,7 +21,8 @@ const MARQUEE_ITEMS = [
   "Hosting y dominio por 1 año",
   "30 días de soporte",
   "Boleta o factura electrónica",
-  ""
+  "E-commerce",
+  "Software a medida",
 ];
 
 // La franja se desplaza media pista y vuelve a empezar, así que cada mitad debe
@@ -35,7 +36,7 @@ export default function HomePage() {
       {/* Portada + franja llenan la primera pantalla */}
       <div className="home-fold">
         {/* ── PORTADA ───────────────────────────────────────────────────── */}
-        <section className="hero">
+        <section id="inicio" className="hero">
           <div className="container hero-grid">
             <div className="hero-copy">
               <p className="hero-status">Disponible para nuevos proyectos</p>
