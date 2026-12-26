@@ -53,7 +53,7 @@ export default function HeroNotebook() {
             <Image
               key={name}
               src={`/images/hero/${name}.png`}
-              alt=""
+              alt={name === "notebook-hd" ? "Notebook con el logo de KimTech y ventanas de código" : ""}
               draggable={false}
               width={width}
               height={height}

@@ -6,10 +6,13 @@ import ProcessSection from "@/components/ProcessSection";
 import AboutSection from "@/components/AboutSection";
 import FAQSection from "@/components/FAQSection";
 import ContactSection from "@/components/ContactSection";
+import StructuredData from "@/components/StructuredData";
 
+// El título y la descripción vienen de layout.tsx
 export const metadata: Metadata = {
-  title: "KimTech | Desarrollo Web a Medida",
-  description: "Landing pages y sitios corporativos desde $119.990 + IVA, tiendas online y software a medida para empresas. Concepción y Chillán, Chile.",
+  alternates: { canonical: "/" },
+  openGraph: { type: "website", url: "/", siteName: "KimTech", locale: "es_CL" },
+  twitter: { card: "summary_large_image" },
 };
 
 const MARQUEE_ITEMS = [
@@ -33,6 +36,8 @@ const MARQUEE_HALF = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS, ...MARQUEE_ITEMS];
 export default function HomePage() {
   return (
     <>
+      <StructuredData />
+
       {/* Portada + franja llenan la primera pantalla */}
       <div className="home-fold">
         {/* ── PORTADA ───────────────────────────────────────────────────── */}

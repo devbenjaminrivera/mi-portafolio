@@ -7,8 +7,9 @@ export default function AboutSection() {
         <h2 className="headline-1">La persona detrás de KimTech</h2>
         <div>
           <p className="body-lg">
-            Soy Benjamín Rivera, desarrollador full-stack. Si trabajas con KimTech,
-            trabajas conmigo de principio a fin.
+            Soy Benjamín Rivera, desarrollador full-stack. Trabajo desde Concepción
+            y Chillán para empresas de todo Chile. Si trabajas con KimTech, trabajas
+            conmigo de principio a fin.
           </p>
           <p className="body text-muted mt-3">
             Reviso tu idea, diseño el sitio y escribo el código. Hablas siempre con

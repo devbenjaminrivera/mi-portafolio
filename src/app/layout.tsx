@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ScrollReveal from "@/components/ScrollReveal";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
+import { SITE_URL } from "@/data/site";
 import { MAINTENANCE } from "@/lib/maintenance";
 
 const onest = Onest({
@@ -14,18 +15,14 @@ const onest = Onest({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    template: "%s — KimTech",
-    default: "KimTech — Desarrollo Web a Medida",
+    template: "%s | KimTech",
+    default: "Desarrollo web en Concepción y Chillán | KimTech",
   },
   description:
     "Landing pages y sitios corporativos desde $119.990 + IVA, tiendas online y software a medida para empresas. Concepción y Chillán, Chile.",
-  icons: {
-    icon: "/favicon-v2.png",
-    apple: "/favicon-v2.png",
-  },
 };
-
 
 export default function RootLayout({
   children,
