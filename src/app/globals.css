@@ -365,6 +365,7 @@ body {
   display: flex;
   align-items: center;
   background: rgba(255, 255, 255, 0.92);
+  border-bottom: var(--rule-accent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   z-index: 100;
