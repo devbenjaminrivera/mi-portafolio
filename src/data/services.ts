@@ -3,7 +3,7 @@ export interface ServiceOption {
   name: string;
   label: string;
   detail: string;
-  /** Valor "desde" en CLP, sin IVA. Sin valor: se cotiza según el proyecto */
+  /** Valor "desde" en CLP. Con boleta de honorarios no lleva IVA. Sin valor: se cotiza según el proyecto */
   priceFrom?: number;
 }
 

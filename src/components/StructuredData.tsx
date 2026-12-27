@@ -13,7 +13,6 @@ const offers = SERVICES.map(({ title, description, options }) => {
         "@type": "PriceSpecification",
         minPrice: Math.min(...prices),
         priceCurrency: "CLP",
-        valueAddedTaxIncluded: false,
       },
     }),
   };

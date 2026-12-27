@@ -23,7 +23,7 @@ const MARQUEE_ITEMS = [
   "Precio fijo por escrito",
   "Hosting y dominio por 1 año",
   "30 días de soporte",
-  "Boleta o factura electrónica",
+  "Boleta de honorarios electrónica",
   "E-commerce",
   "Software a medida",
 ];
@@ -47,7 +47,7 @@ export default function HomePage() {
               <p className="hero-status">Disponible para nuevos proyectos</p>
               <h1>Desarrollo web a medida para tu empresa</h1>
               <p className="hero-text">
-                Landing pages y sitios corporativos desde $119.990&nbsp;+&nbsp;IVA, con hosting y dominio incluidos por 1 año.
+                Landing pages y sitios corporativos desde $119.990, con hosting y dominio incluidos por 1 año.
               </p>
               <div className="hero-actions">
                 <ButtonLink href="#contacto" variant="solid" size="lg">

@@ -79,7 +79,7 @@ export default function ServiceCard({ service }: { service: Service }) {
       <p className="plan-price" aria-live="polite" aria-atomic="true">
         {selected.priceFrom ? (
           <>
-            <small>Desde</small> <strong>{formatPrice(selected.priceFrom)}</strong> <small>+ IVA</small>
+            <small>Desde</small> <strong>{formatPrice(selected.priceFrom)}</strong>
           </>
         ) : (
           <span>Precio según tu proyecto</span>
